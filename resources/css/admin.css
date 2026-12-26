@@ -1,3 +1,11 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource/poppins/latin-700.css';
+@import '@fontsource/poppins/latin-800.css';
+@import './shared.css';
+
 :root {
     --admin-green-950: #0b2f22;
     --admin-green-900: #103e2d;
@@ -294,28 +302,12 @@ a.admin-nav-link:hover,
 .badge.text-bg-light,
 .badge.text-bg-secondary { color: #526159 !important; background: #e9eeeb !important; }
 
-.admin-login-body {
-    position: relative;
-    background:
-        radial-gradient(circle at 15% 15%, rgb(217 130 22 / 10%), transparent 24rem),
-        linear-gradient(145deg, #edf4ef, #f8faf8);
-}
-
-.admin-login-body::before {
-    position: fixed;
-    inset: 0 auto 0 0;
-    width: min(32vw, 24rem);
-    background: linear-gradient(165deg, var(--admin-green-950), var(--admin-green-800));
-    content: '';
-}
-
 .login-panel {
     position: relative;
     width: 100%;
     max-width: 30rem;
     border: 1px solid var(--admin-border);
     border-radius: 1rem;
-    box-shadow: 0 1rem 3rem rgb(11 47 34 / 14%);
 }
 
 .admin-login-brand .admin-brand-mark { background: var(--admin-green-100); color: var(--admin-green-700); }
@@ -370,7 +362,6 @@ a.admin-nav-link:hover,
     .admin-page-actions { width: 100%; }
     .admin-page-actions .btn { width: 100%; }
     .admin-table-actions { justify-content: flex-start !important; }
-    .admin-login-body::before { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -383,3 +374,7 @@ a.admin-nav-link:hover,
         animation-iteration-count: 1 !important;
     }
 }
+
+.admin-user { color: inherit; text-decoration: none; }
+.admin-user:hover .fw-semibold { text-decoration: underline; }
+.admin-table-actions .btn { display: inline-flex; align-items: center; }

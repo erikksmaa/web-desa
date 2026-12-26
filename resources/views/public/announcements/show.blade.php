@@ -1,5 +1,5 @@
 @extends('layouts.public')
-@section('title', $announcement->title.' — '.config('app.name'))
+@section('title', $announcement->title.' — '.$siteSettings->get('site.name', config('app.name')))
 @section('description', \Illuminate\Support\Str::limit($announcement->content, 155))
 @section('content')
 <article class="container public-article-container py-5">

@@ -1,8 +1,8 @@
 @extends('layouts.public')
-@section('title', 'Berita — '.config('app.name'))
+@section('title', 'Berita — '.$siteSettings->get('site.name', config('app.name')))
 @section('content')
 @php
-    $featuredNews = $newsItems->onFirstPage() ? $newsItems->first() : null;
+    $featuredNews = $newsItems->onFirstPage() && ! $isFiltered ? $newsItems->first() : null;
     $newsGrid = $featuredNews ? $newsItems->getCollection()->reject(fn ($item) => $item->is($featuredNews)) : $newsItems->getCollection();
     $featuredImage = $featuredNews?->thumbnail && Storage::disk('public')->exists($featuredNews->thumbnail)
         ? Storage::disk('public')->url($featuredNews->thumbnail)
@@ -37,9 +37,14 @@
 
 <section class="public-section-wrap public-section-wrap--cream" aria-labelledby="news-list-heading">
 <div class="container public-section">
-    <x-public.section-heading id="news-list-heading" eyebrow="Arsip informasi" title="{{ $featuredNews ? 'Berita Lainnya' : 'Semua Berita' }}" description="Temukan kabar terbaru dari berbagai kegiatan dan layanan desa." />
+    <x-public.section-heading id="news-list-heading" eyebrow="Arsip informasi" title="{{ $isFiltered ? 'Hasil Pencarian' : ($featuredNews ? 'Berita Lainnya' : 'Semua Berita') }}" description="Temukan kabar terbaru dari berbagai kegiatan dan layanan desa." />
+    <form action="{{ route('news.index') }}" method="GET" class="row g-3 public-filter-panel mb-4 mx-0" role="search">
+        <div class="col-md-5"><label class="form-label" for="news-search">Cari berita</label><input class="form-control" id="news-search" name="search" type="search" maxlength="255" value="{{ request('search') }}"></div>
+        <div class="col-md-4"><label class="form-label" for="news-category">Kategori</label><select class="form-select" id="news-category" name="category"><option value="">Semua kategori</option>@foreach ($categories as $id => $name)<option value="{{ $id }}" @selected((string) request('category') === (string) $id)>{{ $name }}</option>@endforeach</select></div>
+        <div class="col-md-3 d-flex gap-2 align-items-end"><button class="btn btn-primary" type="submit">Cari</button><a class="btn btn-outline-secondary" href="{{ route('news.index') }}">Atur ulang</a></div>
+    </form>
     @if ($newsItems->isEmpty())
-        <div class="public-empty-state"><h2 class="h5">Belum ada berita</h2><p class="mb-0">Berita yang telah diterbitkan akan tampil di halaman ini.</p></div>
+        <div class="public-empty-state"><h2 class="h5">{{ $isFiltered ? 'Berita tidak ditemukan' : 'Belum ada berita' }}</h2><p class="mb-0">{{ $isFiltered ? 'Coba kata pencarian atau kategori lain.' : 'Berita yang telah diterbitkan akan tampil di halaman ini.' }}</p></div>
     @elseif ($newsGrid->isNotEmpty())
         <div class="row g-4">@foreach ($newsGrid as $news)<div class="col-md-6 col-xl-4"><x-public.news-card :news="$news" /></div>@endforeach</div>
     @endif

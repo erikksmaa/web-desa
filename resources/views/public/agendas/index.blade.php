@@ -1,5 +1,5 @@
 @extends('layouts.public')
-@section('title', 'Agenda — '.config('app.name'))
+@section('title', 'Agenda — '.$siteSettings->get('site.name', config('app.name')))
 @section('content')
 <x-public.page-header title="Agenda Desa" eyebrow="Kalender kegiatan" description="Jadwal kegiatan dan pertemuan desa. Semua waktu dalam WIB." variant="agenda" />
 <div class="container public-section">

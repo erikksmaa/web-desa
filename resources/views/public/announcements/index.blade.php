@@ -1,5 +1,5 @@
 @extends('layouts.public')
-@section('title', 'Pengumuman — '.config('app.name'))
+@section('title', 'Pengumuman — '.$siteSettings->get('site.name', config('app.name')))
 @section('content')
 <x-public.page-header title="Pengumuman" eyebrow="Pemberitahuan resmi" description="Informasi resmi dan pemberitahuan terbaru dari pemerintah desa." variant="notices" />
 <div class="container public-section">
