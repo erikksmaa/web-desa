@@ -13,19 +13,20 @@
 </x-admin.card></div>
 <div class="mb-4"><x-admin.card title="Profil Desa">
 <x-admin.form.textarea name="vision" label="Visi" :value="$settings->get('village.vision')"  rows="6"  />
-<x-admin.form.textarea name="mission" label="Misi" :value="$settings->get('village.mission')"  rows="6" help="Teks biasa; baris baru dipertahankan tanpa mengubahnya menjadi daftar." />
+<x-admin.form.textarea name="mission" label="Misi" :value="$settings->get('village.mission')"  rows="6" help="Tulis satu butir misi di setiap baris." />
 <x-admin.form.textarea name="history" label="Sejarah Desa" :value="$settings->get('village.history')"  rows="6"  />
 <x-admin.form.textarea name="head_welcome" label="Sambutan Kepala Desa" :value="$settings->get('village.head_welcome')"  rows="6"  />
 </x-admin.card></div>
 <div class="mb-4"><x-admin.card title="Wilayah">
 <div class="row">
-@foreach (['area' => ['Luas desa', 'village.area', 'Contoh: 4.170.000 m²'], 'population' => ['Jumlah penduduk', 'village.population', 'Contoh: 8.659 jiwa'], 'border_north' => ['Batas utara', 'village.border_north', null], 'border_east' => ['Batas timur', 'village.border_east', null], 'border_south' => ['Batas selatan', 'village.border_south', null], 'border_west' => ['Batas barat', 'village.border_west', null]] as $field => [$label, $key, $help])
+@foreach (['area' => ['Luas desa', 'village.area', 'Contoh: 4.170.000 m²'], 'population' => ['Jumlah penduduk', 'village.population', 'Contoh: 8.659 jiwa'], 'families' => ['Jumlah keluarga', 'village.families', 'Contoh: 2.540 KK'], 'hamlets' => ['Pembagian wilayah', 'village.hamlets', 'Contoh: 4 dusun, 32 RT'], 'border_north' => ['Batas utara', 'village.border_north', null], 'border_east' => ['Batas timur', 'village.border_east', null], 'border_south' => ['Batas selatan', 'village.border_south', null], 'border_west' => ['Batas barat', 'village.border_west', null]] as $field => [$label, $key, $help])
 <div class="col-md-6"><x-admin.form.input :name="$field" :label="$label" :value="$settings->get($key)" :help="$help" maxlength="150" /></div>
 @endforeach
 </div>
 </x-admin.card></div>
 <div class="mb-4"><x-admin.card title="Kontak">
 <x-admin.form.textarea name="address" label="Alamat" :value="$settings->get('village.address')"  rows="6"  />
+<x-admin.form.textarea name="office_hours" label="Jam Pelayanan" :value="$settings->get('village.office_hours')" rows="4" help="Satu baris untuk setiap hari, misalnya Senin sampai Kamis: 08.00 sampai 15.00. Tampil di bagian bawah setiap halaman." />
 <x-admin.form.input name="phone" label="Telepon" :value="$settings->get('village.phone')"    />
 <x-admin.form.input name="email" label="Email" :value="$settings->get('village.email')"    />
 <x-admin.form.input name="map_url" label="URL Embed Peta" :value="$settings->get('map.embed_url')"   help="URL embed HTTPS Google Maps atau OpenStreetMap; bukan kode iframe." />

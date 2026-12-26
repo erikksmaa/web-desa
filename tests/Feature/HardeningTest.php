@@ -42,8 +42,8 @@ class HardeningTest extends TestCase
         News::factory()->create([...$published, 'news_category_id' => $second->id, 'title' => 'Kerja bakti']);
         News::factory()->create(['status' => 'draft', 'news_category_id' => $first->id, 'title' => 'Panen rahasia']);
 
-        $this->get(route('news.index', ['search' => 'panen']))->assertOk()->assertSeeText('Panen raya')->assertDontSeeText('Kerja bakti')->assertDontSeeText('Panen rahasia');
-        $this->get(route('news.index', ['category' => $second->id]))->assertOk()->assertSeeText('Kerja bakti')->assertDontSeeText('Panen raya');
+        $this->get(route('news.index', ['search' => 'panen']))->assertOk()->assertViewHas('newsItems', fn ($items) => $items->pluck('title')->all() === ['Panen raya'])->assertDontSeeText('Panen rahasia');
+        $this->get(route('news.index', ['category' => $second->id]))->assertOk()->assertViewHas('newsItems', fn ($items) => $items->pluck('title')->all() === ['Kerja bakti']);
         $this->get(route('news.index', ['search' => 'tidak ada']))->assertOk()->assertSeeText('Berita tidak ditemukan');
     }
 

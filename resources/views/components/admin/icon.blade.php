@@ -24,6 +24,12 @@
     @case('eye')<path d="M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/>@break
     @case('map')<path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>@break
     @case('plus')<path d="M12 5v14M5 12h14"/>@break
+    @case('search')<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/>@break
+    @case('close')<path d="m6 6 12 12M18 6 6 18"/>@break
+    @case('clock')<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>@break
+    @case('facebook')<path d="M14 21v-8h3l.5-3.500H14V7.500c0-1 .5-1.800 1.900-1.800h1.700V2.700C17 2.600 16 2.500 15 2.500c-2.700 0-4.500 1.600-4.500 4.600v2.400H7.500V13h3v8"/>@break
+    @case('instagram')<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>@break
+    @case('youtube')<rect x="2.500" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>@break
     @default<circle cx="12" cy="12" r="8"/>
 @endswitch
 </svg>

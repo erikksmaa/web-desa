@@ -29,6 +29,17 @@ Create an empty `web_desa` database (utf8mb4) and put your MySQL credentials in 
 
 With `APP_ENV=local`, seeding creates sample content and the demonstration account `admin@example.com` / `password`. The seeders refuse to run in any other environment.
 
+## Sample content
+
+To see the website filled with realistic news, agendas, officials, documents, and photos:
+
+```powershell
+php artisan demo:install
+php artisan demo:remove
+```
+
+`demo:install` only adds records and fills settings that are still empty or unchanged from the seeder. `demo:remove` deletes those records and restores the previous settings; a sample that an administrator has edited is kept. Names, phone numbers, figures, and social links in the sample are fictional. The photos are Creative Commons images credited at `/kredit-foto`. Replace or remove all of it before the website goes live.
+
 ## Frontend entry points
 
 | Pages | CSS | JavaScript |

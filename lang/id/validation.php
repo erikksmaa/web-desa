@@ -158,6 +158,12 @@ return [
     'uuid' => ':Attribute harus berupa UUID yang valid.',
 
     'attributes' => [
+        'bulan' => 'bulan',
+        'q' => 'kata pencarian',
+        'jenis' => 'jenis konten',
+        'families' => 'jumlah keluarga',
+        'hamlets' => 'pembagian wilayah',
+        'office_hours' => 'jam pelayanan',
         'title' => 'judul',
         'name' => 'nama',
         'email' => 'email',

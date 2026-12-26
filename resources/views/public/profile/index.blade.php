@@ -12,7 +12,7 @@
     </div>
     <div id="misi" class="public-paper">
         <h2>Misi</h2>
-        @if ($text = $siteSettings->get('village.mission'))<div class="public-plain-text public-mission-text">{{ $text }}</div>@else<p class="public-empty-state">Informasi misi belum tersedia.</p>@endif
+        @if ($text = $siteSettings->get('village.mission'))<ul class="public-mission-text">@foreach (array_filter(array_map(trim(...), explode("\n", $text))) as $line)<li>{{ $line }}</li>@endforeach</ul>@else<p class="public-empty-state">Informasi misi belum tersedia.</p>@endif
     </div>
 </section>
 
@@ -25,7 +25,7 @@
 
 @php
     $borders = array_filter(['Utara' => $siteSettings->get('village.border_north'), 'Timur' => $siteSettings->get('village.border_east'), 'Selatan' => $siteSettings->get('village.border_south'), 'Barat' => $siteSettings->get('village.border_west')]);
-    $figures = array_filter(['Luas desa' => $siteSettings->get('village.area'), 'Jumlah penduduk' => $siteSettings->get('village.population')]);
+    $figures = array_filter(['Luas desa' => $siteSettings->get('village.area'), 'Jumlah penduduk' => $siteSettings->get('village.population'), 'Jumlah keluarga' => $siteSettings->get('village.families'), 'Pembagian wilayah' => $siteSettings->get('village.hamlets')]);
     $map = $siteSettings->get('map.embed_url');
     $map = \App\Support\SafeUrl::map($map) ? $map : null;
 @endphp

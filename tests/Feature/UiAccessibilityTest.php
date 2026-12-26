@@ -34,7 +34,7 @@ class UiAccessibilityTest extends TestCase
 
     private function publicRoutes(): array
     {
-        return ['home', 'profile.index', 'profile.organization', 'profile.officials', 'news.index', 'announcements.index', 'agendas.index', 'documents.index', 'gallery.index'];
+        return ['home', 'profile.index', 'profile.organization', 'profile.officials', 'news.index', 'announcements.index', 'agendas.index', 'documents.index', 'gallery.index', 'search'];
     }
 
     public function test_empty_public_pages_have_one_h1_and_working_navigation_targets(): void

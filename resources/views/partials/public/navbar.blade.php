@@ -7,6 +7,7 @@
                 <x-village-logo class="public-wordmark" /><span class="visually-hidden">{{ $siteSettings->get('site.name', config('app.name')) }}</span>
             @endif
         </a>
+        <a class="public-search-open" href="{{ route('search') }}" data-search-open aria-label="Cari di website"><x-admin.icon name="search" /><span>Cari</span></a>
         <button class="navbar-toggler public-menu-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#public-navigation" aria-controls="public-navigation" aria-expanded="false" aria-label="Buka navigasi"><span class="public-menu-label">Menu</span><span class="navbar-toggler-icon" aria-hidden="true"></span></button>
         <div class="collapse navbar-collapse" id="public-navigation">
             <ul class="navbar-nav ms-auto align-items-xl-center">

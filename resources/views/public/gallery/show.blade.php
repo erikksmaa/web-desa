@@ -7,7 +7,7 @@
 <h1>{{ $album->title }}</h1>
 @if ($album->event_date)<p class="public-metadata">{{ \App\Support\IndonesianDate::format($album->event_date) }}</p>@endif
 <p class="public-plain-text public-page-intro">{{ $album->description }}</p>
-<div class="public-photo-grid">
+<div class="public-photo-grid" data-lightbox>
 @forelse ($photos as $photo)
 <figure class="public-photo-card">
 @if (\Illuminate\Support\Facades\Storage::disk('public')->exists($photo->image_path))

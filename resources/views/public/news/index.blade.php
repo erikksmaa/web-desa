@@ -5,7 +5,7 @@
     $featuredNews = $newsItems->onFirstPage() && ! $isFiltered ? $newsItems->first() : null;
     $newsGrid = $featuredNews ? $newsItems->getCollection()->reject(fn ($item) => $item->is($featuredNews)) : $newsItems->getCollection();
 @endphp
-<x-public.page-header title="Berita Desa" description="Kabar pemerintahan, pelayanan, pembangunan, dan kegiatan warga." />
+<x-public.page-header title="Berita Desa" description="Kabar pemerintahan, pelayanan, pembangunan, dan kegiatan warga." :photos="$newsItems->pluck('thumbnail')->filter()->take(4)" />
 
 <div class="container public-section">
     <form action="{{ route('news.index') }}" method="GET" class="public-filter" role="search">

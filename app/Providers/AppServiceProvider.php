@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\News;
 use App\Support\SiteSettings;
+use App\Support\VisitorCounter;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\DB;
@@ -32,5 +34,9 @@ class AppServiceProvider extends ServiceProvider
             }
             $view->with('siteSettings', $settings);
         });
+
+        View::composer('partials.public.ticker', fn ($view) => $view->with('tickerNews', News::published()
+            ->orderByDesc('published_at')->orderByDesc('id')->limit(7)->get(['id', 'title', 'slug', 'published_at'])));
+        View::composer('layouts.public', fn ($view) => $view->with('visitorStats', VisitorCounter::stats()));
     }
 }
