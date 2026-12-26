@@ -1,0 +1,9 @@
+/* Anek Latin: satu keluarga huruf, sumbu lebar dipakai untuk membedakan judul dan isi. */
+@font-face {
+    font-family: "Anek Latin";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 800;
+    font-stretch: 75% 125%;
+    src: url("@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2") format("woff2-variations");
+}

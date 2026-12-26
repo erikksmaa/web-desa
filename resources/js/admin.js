@@ -69,7 +69,7 @@ const initializeConfirmations = () => {
             showCancelButton: true,
             confirmButtonText: 'Ya, hapus',
             cancelButtonText: 'Batal',
-            confirmButtonColor: '#b4232f',
+            confirmButtonColor: '#b3261e',
             reverseButtons: true,
             focusCancel: true,
             allowOutsideClick: false,

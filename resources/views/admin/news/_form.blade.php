@@ -5,7 +5,7 @@
     @isset($method) @method($method) @endisset
 
     <div class="row g-4">
-        <div class="col-lg-8">
+        <div class="col-lg-8"><div class="admin-panel">
             <x-admin.form.input name="title" label="Judul" :value="$news?->title" maxlength="255" required />
             <x-admin.form.select name="news_category_id" label="Kategori" :options="$categories"
                 :value="$news?->news_category_id" placeholder="Pilih kategori" required />
@@ -20,7 +20,7 @@
             @endif
             <x-admin.form.textarea name="content" label="Isi Berita" :value="$news?->content" rows="14"
                 help="Gunakan teks biasa. Baris baru akan dipertahankan saat ditampilkan." required />
-        </div>
+        </div></div>
         <div class="col-lg-4">
             <x-admin.card title="Publikasi" class="mb-4">
                 <x-admin.form.select name="status" label="Status" :options="['draft' => 'Draf', 'published' => 'Terbit']"

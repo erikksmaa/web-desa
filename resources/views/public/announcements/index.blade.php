@@ -1,10 +1,12 @@
 @extends('layouts.public')
 @section('title', 'Pengumuman — '.$siteSettings->get('site.name', config('app.name')))
 @section('content')
-<x-public.page-header title="Pengumuman" eyebrow="Pemberitahuan resmi" description="Informasi resmi dan pemberitahuan terbaru dari pemerintah desa." variant="notices" />
+<x-public.page-header title="Pengumuman" description="Informasi resmi dan pemberitahuan terbaru dari pemerintah desa." />
 <div class="container public-section">
-<div class="row g-4">@forelse ($announcements as $item)<div class="col-lg-6"><x-public.announcement-card :item="$item" /></div>
-@empty<div class="col-12"><p class="public-empty-state">Belum ada pengumuman aktif.</p></div>@endforelse</div>
-<div class="public-pagination">{{ $announcements->links() }}</div>
+    <div class="public-notice-list public-notice-list--wide">
+        @forelse ($announcements as $item)<x-public.announcement-card :item="$item" />
+        @empty<p class="public-empty-state">Tidak ada pengumuman yang sedang berlaku.</p>@endforelse
+    </div>
+    <div class="public-pagination">{{ $announcements->links() }}</div>
 </div>
 @endsection

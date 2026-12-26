@@ -10,7 +10,7 @@
         "dev": "vite"
     },
     "dependencies": {
-        "@fontsource/poppins": "^6.0.0",
+        "@fontsource-variable/anek-latin": "^6.0.0",
         "@popperjs/core": "^2.11.8",
         "bootstrap": "~5.3.8",
         "sweetalert2": "^11.26.25"

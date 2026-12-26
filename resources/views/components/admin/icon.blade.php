@@ -16,6 +16,12 @@
     @case('menu')<path d="M4 7h16M4 12h16M4 17h16"/>@break
     @case('panel')<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M14 9l-3 3 3 3"/>@break
     @case('logout')<path d="M10 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5M14 8l4 4-4 4M18 12H8"/>@break
+    @case('chevron-left')<path d="m15 5-7 7 7 7"/>@break
+    @case('chevron-right')<path d="m9 5 7 7-7 7"/>@break
+    @case('pin')<path d="M12 21c5-5 7-8 7-11a7 7 0 0 0-14 0c0 3 2 6 7 11z"/><circle cx="12" cy="10" r="2.500"/>@break
+    @case('phone')<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/>@break
+    @case('mail')<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>@break
+    @case('plus')<path d="M12 5v14M5 12h14"/>@break
     @default<circle cx="12" cy="12" r="8"/>
 @endswitch
 </svg>
