@@ -75,7 +75,7 @@ class BannerController extends Controller
             throw $exception;
         }
         if ($newPath) {
-            FileUploads::remove('public',[$oldPath]);
+            FileUploads::remove('public', [$oldPath]);
         }
     }
 }

@@ -1,12 +1,18 @@
 <?php
 
+use App\Http\Controllers\Admin\AccountController;
+use App\Http\Controllers\Admin\AgendaController as AdminAgendaController;
+use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
 use App\Http\Controllers\Admin\Auth\AuthController;
 use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DocumentCategoryController;
+use App\Http\Controllers\Admin\DocumentController as AdminDocumentController;
+use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
 use App\Http\Controllers\Admin\GalleryPhotoController;
 use App\Http\Controllers\Admin\NewsCategoryController as AdminNewsCategoryController;
 use App\Http\Controllers\Admin\NewsController as AdminNewsController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\VillageOfficialController;
 use App\Http\Controllers\Admin\VillageProfileController;
 use App\Http\Controllers\HomeController;
@@ -42,18 +48,22 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::post('login', [AuthController::class, 'login'])->name('login.store');
     });
 
-    Route::middleware('auth')->group(function (): void {
+    Route::middleware(['auth', 'auth.session'])->group(function (): void {
+        Route::redirect('/', '/admin/dashboard')->name('home');
         Route::get('dashboard', DashboardController::class)->name('dashboard');
+        Route::get('account', [AccountController::class, 'edit'])->name('account.edit');
+        Route::patch('account', [AccountController::class, 'update'])->name('account.update');
+        Route::resource('users', UserController::class)->except('show');
         Route::resource('banners', BannerController::class)->except('show');
         Route::resource('village-officials', VillageOfficialController::class)->parameters(['village-officials' => 'villageOfficial'])->except('show');
         Route::get('village-profile', [VillageProfileController::class, 'edit'])->name('village-profile.edit');
         Route::patch('village-profile', [VillageProfileController::class, 'update'])->name('village-profile.update');
         Route::resource('news-categories', AdminNewsCategoryController::class)->except('show');
-        Route::resource('announcements', App\Http\Controllers\Admin\AnnouncementController::class)->except('show');
-        Route::resource('agendas', App\Http\Controllers\Admin\AgendaController::class)->except('show');
-        Route::resource('documents', App\Http\Controllers\Admin\DocumentController::class)->except('show');
+        Route::resource('announcements', AdminAnnouncementController::class)->except('show');
+        Route::resource('agendas', AdminAgendaController::class)->except('show');
+        Route::resource('documents', AdminDocumentController::class)->except('show');
         Route::resource('document-categories', DocumentCategoryController::class)->except('show');
-        Route::resource('gallery', App\Http\Controllers\Admin\GalleryController::class)->parameters(['gallery' => 'galleryAlbum'])->except('show');
+        Route::resource('gallery', AdminGalleryController::class)->parameters(['gallery' => 'galleryAlbum'])->except('show');
         Route::post('gallery/{galleryAlbum}/photos', [GalleryPhotoController::class, 'store'])->name('gallery.photos.store');
         Route::patch('gallery/{galleryAlbum}/photos/{galleryPhoto}', [GalleryPhotoController::class, 'update'])->name('gallery.photos.update');
         Route::delete('gallery/{galleryAlbum}/photos/{galleryPhoto}', [GalleryPhotoController::class, 'destroy'])->name('gallery.photos.destroy');

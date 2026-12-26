@@ -89,7 +89,7 @@ class AdminAuthenticationTest extends TestCase
         $previousSession = session()->getId();
         $previousToken = session()->token();
 
-        $this->post(route('admin.logout'))->assertRedirect(route('admin.login'))
+        $this->post(route('admin.logout'))->assertRedirect(route('home'))
             ->assertSessionMissing('private-marker');
 
         $this->assertGuest();

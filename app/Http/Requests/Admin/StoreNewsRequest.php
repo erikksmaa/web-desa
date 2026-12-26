@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use App\Models\News;
+use App\Support\FileUploads;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -40,7 +41,7 @@ class StoreNewsRequest extends FormRequest
             ],
             'excerpt' => ['nullable', 'string', 'max:1000'],
             'content' => ['required', 'string'],
-            'thumbnail' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:4096'],
+            'thumbnail' => ['nullable', ...FileUploads::imageRules(4096)],
             'status' => ['required', Rule::in([News::STATUS_DRAFT, News::STATUS_PUBLISHED])],
             'published_at' => ['nullable', 'date'],
         ];

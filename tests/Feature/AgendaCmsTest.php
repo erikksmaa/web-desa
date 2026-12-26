@@ -76,6 +76,6 @@ class AgendaCmsTest extends TestCase
         Agenda::factory()->count(16)->create(['title' => 'Kegiatan warga', 'location' => 'Balai', 'status' => 'draft']);
         Agenda::factory()->create(['title' => 'Excluded agenda', 'location' => 'Balai', 'status' => 'published']);
         $this->get(route('admin.agendas.index', ['search' => 'Balai', 'status' => 'draft']))->assertOk()
-            ->assertSeeText('Kegiatan warga')->assertDontSeeText('Excluded agenda')->assertSee('search=Balai', false)->assertSee('status=draft',false)->assertSee('page=2',false);
+            ->assertSeeText('Kegiatan warga')->assertDontSeeText('Excluded agenda')->assertSee('search=Balai', false)->assertSee('status=draft', false)->assertSee('page=2', false);
     }
 }

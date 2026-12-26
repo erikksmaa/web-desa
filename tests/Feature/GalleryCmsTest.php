@@ -179,7 +179,7 @@ class GalleryCmsTest extends TestCase
             $this->delete(route('admin.gallery.destroy', $album));
             $this->fail('Expected failure');
         } catch (\RuntimeException $e) {
-            $this->assertSame('Delete failed',$e->getMessage());
+            $this->assertSame('Delete failed', $e->getMessage());
         } finally {
             GalleryAlbum::flushEventListeners();
         }

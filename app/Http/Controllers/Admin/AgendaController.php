@@ -57,6 +57,6 @@ class AgendaController extends Controller
     {
         $agenda->delete();
 
-        return to_route('admin.agendas.index')->with('success','Agenda berhasil dihapus.');
+        return to_route('admin.agendas.index')->with('success', 'Agenda berhasil dihapus.');
     }
 }

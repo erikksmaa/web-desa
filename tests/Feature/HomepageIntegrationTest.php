@@ -113,6 +113,6 @@ class HomepageIntegrationTest extends TestCase
         DB::disableQueryLog();
         $settingsQueries = array_filter($queries, fn ($query) => str_contains($query['query'], 'from "settings"'));
         $this->assertCount(1, $settingsQueries);
-        $this->assertLessThanOrEqual(12,count($queries));
+        $this->assertLessThanOrEqual(12, count($queries));
     }
 }

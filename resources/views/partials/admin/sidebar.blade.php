@@ -38,7 +38,7 @@
             </div>
             <div class="admin-nav-group">
                 <p class="admin-nav-heading">Sistem</p>
-                <x-admin.sidebar-link label="Pengguna" icon="user" />
+                <x-admin.sidebar-link label="Pengguna" icon="user" route="admin.users.index" :patterns="['admin.users.*', 'admin.account.*']" />
             </div>
         </nav>
         <a class="admin-site-link mt-auto" href="{{ route('home') }}" title="Lihat website">

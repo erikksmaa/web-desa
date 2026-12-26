@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>Masuk Admin — {{ config('app.name') }}</title>
-    @vite(['resources/css/app.css', 'resources/css/admin.css', 'resources/js/app.js'])
+    @vite(['resources/css/admin.css', 'resources/js/admin.js'])
 </head>
-<body class="admin-body admin-login-body d-flex align-items-center justify-content-center min-vh-100 p-3">
+<body class="admin-body d-flex align-items-center justify-content-center min-vh-100 p-3">
     <main class="login-panel admin-card bg-white p-4 p-sm-5">
         <div class="admin-login-brand mb-4">
             <span class="admin-brand-mark" aria-hidden="true"><x-admin.icon name="village" /></span>

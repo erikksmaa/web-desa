@@ -30,7 +30,7 @@ class DocumentController extends Controller
         $item = Document::published()->whereKey($document)->firstOrFail();
         abort_unless(Storage::disk('local')->exists($item->file_path), 404);
         $response = Storage::disk('local')->download($item->file_path, FileUploads::originalName($item->original_filename), ['X-Content-Type-Options' => 'nosniff']);
-        $item->increment('download_count');
+        Document::withoutTimestamps(fn () => $item->increment('download_count'));
 
         return $response;
     }
