@@ -36,7 +36,7 @@ With `APP_ENV=local`, seeding creates sample content and the demonstration accou
 | Public | `resources/css/app.css` | `resources/js/app.js` |
 | Admin and login | `resources/css/admin.css` | `resources/js/admin.js` |
 
-Both stylesheets import `shared.css`. Poppins is bundled through npm, so no external font service is contacted.
+Both stylesheets import `shared.css`. Colours and radii are defined once at the top of `shared.css`. Poppins is bundled through npm, so no external font service is contacted.
 
 ## Administrator accounts
 

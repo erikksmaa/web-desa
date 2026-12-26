@@ -23,6 +23,9 @@ class UpdateVillageProfileRequest extends FormRequest
             'logo' => ['nullable', ...FileUploads::imageRules()],
             'sotk' => ['nullable', ...FileUploads::imageRules()],
         ];
+        foreach (['area', 'population', 'border_north', 'border_east', 'border_south', 'border_west'] as $field) {
+            $rules[$field] = ['nullable', 'string', 'max:150'];
+        }
         foreach (['address', 'vision', 'mission', 'history', 'head_welcome', 'footer_description'] as $field) {
             $rules[$field] = ['nullable', 'string', 'max:50000'];
         }

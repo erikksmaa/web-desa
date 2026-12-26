@@ -16,11 +16,11 @@ class DashboardController extends Controller
     public function __invoke(): View
     {
         $summaries = [
-            $this->publishingSummary('Berita', News::class),
-            $this->publishingSummary('Pengumuman', Announcement::class),
-            $this->publishingSummary('Agenda', Agenda::class),
-            $this->publishingSummary('Berkas', Document::class),
-            $this->publishingSummary('Album Galeri', GalleryAlbum::class),
+            $this->publishingSummary('Berita', News::class, 'admin.news.index'),
+            $this->publishingSummary('Pengumuman', Announcement::class, 'admin.announcements.index'),
+            $this->publishingSummary('Agenda', Agenda::class, 'admin.agendas.index'),
+            $this->publishingSummary('Berkas', Document::class, 'admin.documents.index'),
+            $this->publishingSummary('Album Galeri', GalleryAlbum::class, 'admin.gallery.index'),
             [
                 'label' => 'Perangkat Desa',
                 'url' => route('admin.village-officials.index'),
@@ -51,12 +51,13 @@ class DashboardController extends Controller
 
     /**
      * @param  class-string<News|Announcement|Agenda|Document|GalleryAlbum>  $model
-     * @return array{label: string, total: int, published: int, draft: int}
+     * @return array{label: string, url: string, total: int, published: int, draft: int}
      */
-    private function publishingSummary(string $label, string $model): array
+    private function publishingSummary(string $label, string $model, string $route): array
     {
         return [
             'label' => $label,
+            'url' => route($route),
             'total' => $model::count(),
             'published' => $model::where('status', $model::STATUS_PUBLISHED)->count(),
             'draft' => $model::where('status', $model::STATUS_DRAFT)->count(),

@@ -6,13 +6,13 @@
     <meta name="robots" content="noindex">
     <title>@yield('title') — {{ config('app.name') }}</title>
     <style>
-        body { display: grid; min-height: 100vh; margin: 0; place-items: center; background: #f5f7f5; color: #25332c; font: 1rem/1.7 system-ui, sans-serif; }
-        main { max-width: 32rem; padding: 2rem; text-align: center; }
-        .code { margin: 0; color: #a76a14; font-weight: 700; letter-spacing: .1em; }
-        h1 { margin: .25rem 0 1rem; font-size: 1.9rem; line-height: 1.25; }
-        a { display: inline-block; margin-top: 1rem; padding: .7rem 1.25rem; border-radius: .5rem; background: #176344; color: #fff; font-weight: 600; text-decoration: none; }
-        a:hover { background: #104a32; }
-        a:focus-visible { outline: 3px solid #176344; outline-offset: 3px; }
+        body { display: grid; min-height: 100vh; margin: 0; place-items: center; border-top: 8px solid #17794a; box-sizing: border-box; background: #fff; color: #1d2b20; font: 1.0625rem/1.6 system-ui, sans-serif; }
+        main { max-width: 34rem; padding: 2rem; }
+        .code { margin: 0; color: #17794a; font-size: 4rem; font-weight: 800; line-height: 1; }
+        h1 { margin: .75rem 0; font-size: 2rem; line-height: 1.15; }
+        a { display: inline-block; margin-top: 1rem; padding: .7rem 1.25rem; border-radius: 2rem; background: #17794a; color: #fff; font-weight: 600; text-decoration: none; }
+        a:hover { background: #2c5530; }
+        a:focus-visible { outline: 3px solid #17794a; outline-offset: 3px; }
     </style>
 </head>
 <body>

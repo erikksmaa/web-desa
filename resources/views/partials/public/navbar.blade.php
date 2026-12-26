@@ -1,8 +1,11 @@
-<nav class="navbar navbar-expand-xl navbar-light public-navbar" aria-label="Navigasi utama">
+<nav class="navbar navbar-expand-xl navbar-light public-navbar sticky-top" aria-label="Navigasi utama">
     <div class="container public-navbar__inner">
-        <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
-            @if ($logo = $siteSettings->image('site.logo'))<img class="public-logo" src="{{ $logo }}" alt="Logo {{ $siteSettings->get('site.name', config('app.name')) }}">@else<span class="public-brand-emblem" aria-hidden="true">D</span>@endif
-            <span class="public-brand-copy"><span class="public-site-name">{{ $siteSettings->get('site.name', config('app.name')) }}</span><span class="public-brand-description">Portal informasi resmi desa</span></span>
+        <a class="navbar-brand" href="{{ route('home') }}">
+            @if ($logo = $siteSettings->image('site.logo'))
+                <img class="public-logo" src="{{ $logo }}" alt=""><span class="public-site-name">{{ $siteSettings->get('site.name', config('app.name')) }}</span>
+            @else
+                <x-village-logo class="public-wordmark" /><span class="visually-hidden">{{ $siteSettings->get('site.name', config('app.name')) }}</span>
+            @endif
         </a>
         <button class="navbar-toggler public-menu-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#public-navigation" aria-controls="public-navigation" aria-expanded="false" aria-label="Buka navigasi"><span class="public-menu-label">Menu</span><span class="navbar-toggler-icon" aria-hidden="true"></span></button>
         <div class="collapse navbar-collapse" id="public-navigation">

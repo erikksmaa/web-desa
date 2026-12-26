@@ -4,72 +4,72 @@
 @section('content')
 @include('public.home.hero')
 
+<nav class="container public-shortcuts" aria-label="Akses cepat">
+    @foreach ([
+        ['documents.index', 'document', 'Berkas dan formulir', 'Unduh dokumen resmi desa'],
+        ['announcements.index', 'announcement', 'Pengumuman', 'Pemberitahuan untuk warga'],
+        ['agendas.index', 'calendar', 'Agenda', 'Jadwal kegiatan desa'],
+        ['profile.officials', 'users', 'Perangkat desa', 'Siapa yang melayani Anda'],
+    ] as [$route, $icon, $label, $hint])
+        <a href="{{ route($route) }}"><span class="public-icon"><x-admin.icon :name="$icon" /></span><span><strong>{{ $label }}</strong><small>{{ $hint }}</small></span></a>
+    @endforeach
+</nav>
+
 @if ($villageHead || $siteSettings->get('village.head_welcome'))
-<section class="public-home-welcome" aria-labelledby="welcome-title">
-    <div class="container public-section">
-        <div class="public-head-welcome">
-            @if ($villageHead)
-            <div class="public-head-portrait">
-                <div class="public-head-photo-frame">
-                @if ($villageHead->photo_path && Storage::disk('public')->exists($villageHead->photo_path))
-                    <img src="{{ Storage::disk('public')->url($villageHead->photo_path) }}" class="public-official-photo" alt="{{ $villageHead->name }}" loading="lazy">
-                @else
-                    <div class="public-official-photo public-news-card__placeholder" role="img" aria-label="Foto kepala desa belum tersedia"><span aria-hidden="true">◎</span><small>Kepala Desa</small></div>
-                @endif
-                </div>
-                <div class="public-head-signature"><p class="public-eyebrow mb-2">Kepala desa</p><p class="public-head-name">{{ $villageHead->name }}</p><p class="mb-0">{{ $villageHead->position }}</p></div>
-            </div>
-            @endif
-            <div class="public-head-message">
-                <p class="public-eyebrow">Sambutan pemerintah desa</p>
-                <h2 id="welcome-title">Sambutan Kepala Desa</h2>
-                <span class="public-heading-rule" aria-hidden="true"></span>
-                @if ($text = $siteSettings->get('village.head_welcome'))<div class="public-plain-text public-welcome-text">{{ $text }}</div>@endif
-                @if ($villageHead)<p class="public-welcome-attribution"><span>Hormat kami,</span><strong>{{ $villageHead->name }}</strong></p>@endif
-                <a class="btn btn-outline-primary" href="{{ route('profile.officials') }}">Kenali perangkat desa<span aria-hidden="true"> →</span></a>
-            </div>
+<section class="container public-section public-section--first" aria-labelledby="welcome-title">
+    <div @class(['public-welcome', 'public-welcome--solo' => ! $villageHead])>
+        @if ($villageHead)<x-public.portrait :official="$villageHead" />@endif
+        <div>
+            <h2 id="welcome-title">Sambutan Kepala Desa</h2>
+            @if ($villageHead)<p class="public-welcome__name">{{ $villageHead->name }}</p><p class="public-metadata">{{ $villageHead->position }}</p>@endif
+            @if ($text = $siteSettings->get('village.head_welcome'))<div class="public-plain-text public-welcome__text">{{ $text }}</div>@endif
+            <a class="btn btn-outline-primary" href="{{ route('profile.officials') }}">Kenali perangkat desa</a>
         </div>
     </div>
 </section>
 @endif
 
-<section class="public-section-wrap public-section-wrap--white" aria-labelledby="home-news">
+<section class="public-board" aria-labelledby="home-news">
     <div class="container public-section">
-        <x-public.section-heading id="home-news" eyebrow="Kabar desa" title="Berita Terbaru" description="Ikuti kegiatan, pembangunan, dan cerita terbaru dari desa." :url="route('news.index')" />
-        <div class="row g-4">@forelse ($newsItems as $news)<div class="col-md-6 col-xl-4"><x-public.news-card :news="$news" /></div>
-        @empty<div class="col-12"><p class="public-empty-state">Belum ada berita terbaru.</p></div>@endforelse</div>
-    </div>
-</section>
-
-<section class="public-section-wrap public-section-wrap--green" aria-labelledby="home-announcements">
-    <div class="container public-section">
-        <x-public.section-heading id="home-announcements" eyebrow="Informasi resmi" title="Pengumuman Desa" description="Pemberitahuan yang perlu diketahui masyarakat." :url="route('announcements.index')" />
-        <div class="row g-4">@forelse ($announcements as $item)<div class="col-lg-6"><x-public.announcement-card :item="$item" :heading="3" /></div>
-        @empty<div class="col-12"><p class="public-empty-state">Belum ada pengumuman terbaru.</p></div>@endforelse</div>
-    </div>
-</section>
-
-<section class="public-section-wrap public-section-wrap--cream" aria-labelledby="home-agenda">
-    <div class="container public-section">
-        <x-public.section-heading id="home-agenda" eyebrow="Jadwal kegiatan" title="Agenda Mendatang" description="Catat waktu dan lokasi kegiatan desa." :url="route('agendas.index')" />
-        <div class="row g-4">@forelse ($agendas as $item)<div class="col-lg-6"><x-public.agenda-card :item="$item" :compact="true" /></div>
-        @empty<div class="col-12"><p class="public-empty-state">Belum ada agenda mendatang.</p></div>@endforelse</div>
-    </div>
-</section>
-
-<section class="public-section-wrap public-section-wrap--white" aria-labelledby="home-documents">
-    <div class="container public-section">
-        <div class="public-documents-layout">
-            <div class="public-documents-intro"><p class="public-eyebrow">Layanan informasi</p><h2 id="home-documents">Berkas Publik</h2><span class="public-heading-rule" aria-hidden="true"></span><p>Temukan dokumen, formulir, dan publikasi resmi desa yang dapat diunduh.</p><a class="btn btn-primary" href="{{ route('documents.index') }}">Lihat semua berkas</a></div>
-            <div class="public-document-list">@forelse ($documents as $item)<x-public.document-item :item="$item" :compact="true" />@empty<p class="public-empty-state mb-0">Belum ada berkas publik.</p>@endforelse</div>
+        <x-public.section-heading id="home-news" icon="news" title="Berita Terbaru" />
+        <div class="public-news-grid">
+            @forelse ($newsItems as $news)<x-public.news-card :news="$news" />
+            @empty<p class="public-empty-state">Belum ada berita. Kabar kegiatan desa akan tampil di sini.</p>@endforelse
         </div>
+        @if ($newsItems->isNotEmpty())<div class="public-more"><a class="btn btn-primary" href="{{ route('news.index') }}">Lihat semua berita</a></div>@endif
     </div>
 </section>
 
-<section class="public-section-wrap public-section-wrap--dark" aria-labelledby="home-gallery">
+<div class="container public-section public-columns">
+    <section aria-labelledby="home-announcements">
+        <x-public.section-heading id="home-announcements" icon="announcement" title="Pengumuman" />
+        <div class="public-notice-list">
+            @forelse ($announcements as $item)<x-public.announcement-card :item="$item" :heading="3" compact />
+            @empty<p class="public-empty-state">Tidak ada pengumuman yang sedang berlaku.</p>@endforelse
+        </div>
+        <a class="btn btn-outline-primary" href="{{ route('announcements.index') }}">Semua pengumuman</a>
+    </section>
+    <section aria-labelledby="home-agenda">
+        <x-public.section-heading id="home-agenda" icon="calendar" title="Agenda Mendatang" />
+        <div class="public-agenda-list">
+            @forelse ($agendas as $item)<x-public.agenda-card :item="$item" compact />
+            @empty<p class="public-empty-state">Belum ada kegiatan yang dijadwalkan.</p>@endforelse
+        </div>
+        <a class="btn btn-outline-primary" href="{{ route('agendas.index') }}">Semua agenda</a>
+    </section>
+</div>
+
+<section class="public-board" aria-labelledby="home-documents">
     <div class="container public-section">
-        <x-public.section-heading id="home-gallery" eyebrow="Cerita dalam gambar" title="Galeri Kegiatan" description="Dokumentasi kegiatan dan kebersamaan warga desa." :url="route('gallery.index')" />
-        <div class="public-gallery-grid public-gallery-grid--home">@forelse ($albums as $album)<x-public.gallery-card :album="$album" :heading="3" />@empty<p class="public-empty-state">Belum ada galeri kegiatan.</p>@endforelse</div>
+        <x-public.section-heading id="home-documents" icon="document" title="Berkas Publik" description="Formulir layanan, peraturan, dan laporan desa yang bisa diunduh siapa saja." />
+        <div class="public-document-list">@forelse ($documents as $item)<x-public.document-item :item="$item" compact />@empty<p class="public-empty-state">Belum ada berkas yang dibagikan.</p>@endforelse</div>
+        @if ($documents->isNotEmpty())<div class="public-more"><a class="btn btn-outline-primary" href="{{ route('documents.index') }}">Lihat semua berkas</a></div>@endif
     </div>
+</section>
+
+<section class="container public-section" aria-labelledby="home-gallery">
+    <x-public.section-heading id="home-gallery" icon="gallery" title="Galeri Kegiatan" />
+    <div class="public-gallery-grid">@forelse ($albums as $album)<x-public.gallery-card :album="$album" :heading="3" />@empty<p class="public-empty-state">Belum ada album foto.</p>@endforelse</div>
+    @if ($albums->isNotEmpty())<div class="public-more"><a class="btn btn-primary" href="{{ route('gallery.index') }}">Lihat semua foto</a></div>@endif
 </section>
 @endsection

@@ -1,24 +1,31 @@
 :root {
-    --color-primary: #176344;
-    --color-primary-dark: #104a32;
-    --color-accent: #a76a14;
-    --color-text: #25332c;
-    --color-muted: #5d6d63;
-    --color-background: #f5f7f5;
-    --color-surface: #fff;
-    --color-primary-light: #e7f2ec;
-    --ui-radius: .5rem;
-    --public-section-space: clamp(2rem, 4vw, 3rem);
-    --color-border: #d9e1dc;
-    --bs-primary-rgb: 23, 99, 68;
-    --bs-border-radius: var(--ui-radius);
-    --bs-body-color: var(--color-text);
-    --bs-body-bg: var(--color-background);
-    --bs-border-color: var(--color-border);
-    --bs-link-color: var(--color-primary);
-    --bs-link-color-rgb: 23, 99, 68;
-    --bs-link-hover-color-rgb: 16, 74, 50;
-    --bs-link-hover-color: var(--color-primary-dark);
+    /* Palet dari rancangan awal Desa Kaliprau: hijau daun, kuning, dan oranye logo. */
+    --leaf: #17794a;
+    --leaf-dark: #2c5530;
+    --leaf-deep: #1e3f23;
+    --ink: #1d2b20;
+    --slate: #566459;
+    --amber: #f8b500;
+    --rust: #b64a0b;
+    --mist: #f1f7f1;
+    --line: #dbe6dc;
+    --paper: #fff;
+    --color-primary: var(--leaf);
+    --color-primary-dark: var(--leaf-dark);
+    --color-text: var(--ink);
+    --color-muted: var(--slate);
+    --color-surface: var(--paper);
+    --color-border: var(--line);
+    --radius: .75rem;
+    --bs-primary-rgb: 23, 121, 74;
+    --bs-border-radius: var(--radius);
+    --bs-body-color: var(--ink);
+    --bs-body-bg: var(--paper);
+    --bs-border-color: var(--line);
+    --bs-link-color: var(--leaf);
+    --bs-link-color-rgb: 23, 121, 74;
+    --bs-link-hover-color-rgb: 44, 85, 48;
+    --bs-link-hover-color: var(--leaf-dark);
     --bs-body-font-family: "Poppins", system-ui, sans-serif;
 }
 
@@ -68,14 +75,14 @@ img {
     --bs-btn-hover-border-color: var(--color-primary);
     --bs-btn-active-bg: var(--color-primary-dark);
     --bs-btn-active-border-color: var(--color-primary-dark);
-    --bs-btn-focus-shadow-rgb: 23, 99, 68;
+    --bs-btn-focus-shadow-rgb: 23, 121, 74;
 }
 .pagination {
     --bs-pagination-color: var(--color-primary);
     --bs-pagination-hover-color: var(--color-primary-dark);
     --bs-pagination-active-bg: var(--color-primary);
     --bs-pagination-active-border-color: var(--color-primary);
-    --bs-pagination-focus-box-shadow: 0 0 0 .2rem rgb(23 99 68 / 15%);
+    --bs-pagination-focus-box-shadow: 0 0 0 .2rem rgb(23 121 74 / 15%);
     flex-wrap: wrap;
     gap: .125rem;
 }
@@ -113,15 +120,11 @@ img {
     --bs-btn-hover-border-color: var(--color-primary-dark);
     --bs-btn-active-bg: var(--color-primary-dark);
     --bs-btn-active-border-color: var(--color-primary-dark);
-    --bs-btn-focus-shadow-rgb: 23, 99, 68;
+    --bs-btn-focus-shadow-rgb: 23, 121, 74;
 }
 .form-control:focus, .form-select:focus {
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 .2rem rgb(23 99 68 / 15%);
-}
-.login-panel {
-    width: 100%;
-    max-width: 28rem;
+    box-shadow: 0 0 0 .2rem rgb(23 121 74 / 15%);
 }
 
 .btn-outline-secondary {

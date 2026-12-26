@@ -1,9 +1,8 @@
-@props(['title', 'description' => null, 'eyebrow' => 'Informasi desa', 'variant' => 'default'])
-<header @class(['public-page-header', 'public-page-header--'.$variant])>
+@props(['title', 'description' => null, 'icon' => null])
+<header class="public-page-header">
     <div class="container public-page-header__inner">
-        <nav aria-label="Breadcrumb"><ol class="breadcrumb small mb-4"><li class="breadcrumb-item"><a href="{{ route('home') }}">Beranda</a></li><li class="breadcrumb-item active" aria-current="page">{{ $title }}</li></ol></nav>
-        <p class="public-eyebrow">{{ $eyebrow }}</p>
-        <h1 class="mb-3">{{ $title }}</h1>
-        @if ($description)<p class="public-page-intro mb-0">{{ $description }}</p>@endif
+        <x-public.breadcrumb :items="[$title => null]" />
+        <h1>{{ $title }}</h1>
+        @if ($description)<p class="public-page-intro">{{ $description }}</p>@endif
     </div>
 </header>

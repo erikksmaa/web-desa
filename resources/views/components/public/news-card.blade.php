@@ -1,17 +1,23 @@
-@props(['news', 'compact' => false])
-<article @class(['public-news-card', 'public-news-card--compact' => $compact])>
-    <div class="public-card-media">
+@props(['news', 'variant' => 'default', 'heading' => 3])
+@php($level = $heading === 2 ? 2 : 3)
+<article @class(['public-news-card', 'public-news-card--'.$variant])>
+    <div class="public-news-card__media">
         @if ($news->thumbnail && Storage::disk('public')->exists($news->thumbnail))
-            <img class="public-news-card__image" src="{{ Storage::disk('public')->url($news->thumbnail) }}" alt="{{ $news->title }}" loading="lazy">
+            <img src="{{ Storage::disk('public')->url($news->thumbnail) }}" alt="" loading="lazy">
         @else
-            <div class="public-news-card__image public-news-card__placeholder" aria-hidden="true">Berita Desa</div>
+            <div class="public-media-empty" aria-hidden="true"><x-admin.icon name="news" /></div>
         @endif
-        <span class="public-category-label public-media-label">{{ $news->category->name }}</span>
+        @if ($variant !== 'mini')<span class="public-badge">{{ $news->category->name }}</span>@endif
     </div>
     <div class="public-news-card__body">
-        <p class="public-metadata mb-2"><x-admin.date-text :date="$news->published_at" /> <span aria-hidden="true">·</span> {{ number_format($news->views, 0, ',', '.') }} dilihat</p>
-        <h3 class="h5 public-card-title"><a href="{{ route('news.show', $news->slug) }}">{{ $news->title }}</a></h3>
-        @if (!$compact)<p class="text-muted public-news-card__excerpt">{{ Str::limit($news->excerpt ?: $news->content, 160) }}</p>@endif
-        <a class="public-text-link" href="{{ route('news.show', $news->slug) }}">Baca selengkapnya<span class="visually-hidden">: {{ $news->title }}</span><span aria-hidden="true"> →</span></a>
+        <h{{ $level }} class="public-card-title"><a class="stretched-link" href="{{ route('news.show', $news->slug) }}">{{ $news->title }}</a></h{{ $level }}>
+        <p class="public-metadata public-meta-row">
+            <span><x-admin.icon name="calendar" /><x-admin.date-text :date="$news->published_at" /></span>
+            <span><x-admin.icon name="eye" />{{ number_format($news->views, 0, ',', '.') }} dilihat</span>
+        </p>
+        @if ($variant !== 'mini')
+            <p class="public-card-text">{{ Str::limit($news->excerpt ?: $news->content, $variant === 'headline' ? 260 : 120) }}</p>
+            <span class="public-card-more" aria-hidden="true">Baca selengkapnya</span>
+        @endif
     </div>
 </article>

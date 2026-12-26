@@ -3,8 +3,7 @@
         <button class="admin-icon-button d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#admin-sidebar" aria-controls="admin-sidebar" aria-label="Buka menu admin"><x-admin.icon name="menu" /></button>
         <button class="admin-icon-button d-none d-lg-inline-flex" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="true" aria-label="Ciutkan menu admin"><x-admin.icon name="panel" /></button>
         <div class="me-auto">
-            <p class="admin-topbar-eyebrow mb-0">Panel administrasi</p>
-            <p class="admin-topbar-context mb-0">@yield('page-context', 'Panel Admin')</p>
+            <p class="admin-topbar-context mb-0">@yield('title', 'Panel admin')</p>
         </div>
         <a class="admin-user d-flex align-items-center gap-2" href="{{ route('admin.account.edit') }}" aria-label="Akun saya: {{ auth()->user()->name }}">
             <span class="admin-user-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
