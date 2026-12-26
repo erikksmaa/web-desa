@@ -127,6 +127,6 @@ class AnnouncementCmsTest extends TestCase
             Announcement::flushEventListeners();
         }
         $this->assertSame(['announcements/old.pdf'], Storage::disk('local')->allFiles());
-        $this->assertSame('announcements/old.pdf',$item->refresh()->attachment_path);
+        $this->assertSame('announcements/old.pdf', $item->refresh()->attachment_path);
     }
 }

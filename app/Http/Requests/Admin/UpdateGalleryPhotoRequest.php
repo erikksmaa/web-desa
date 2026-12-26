@@ -21,4 +21,11 @@ class UpdateGalleryPhotoRequest extends FormRequest
             $prefix.'sort_order' => ['required', 'integer', 'min:0', 'max:4294967295'],
         ];
     }
+
+    public function attributes(): array
+    {
+        $prefix = 'metadata.'.$this->route('galleryPhoto')->id.'.';
+
+        return [$prefix.'caption' => 'keterangan', $prefix.'alt_text' => 'teks alternatif', $prefix.'sort_order' => 'urutan'];
+    }
 }

@@ -154,7 +154,7 @@ class DocumentCmsTest extends TestCase
         } finally {
             Document::flushEventListeners();
         }
-        $this->assertSame(['documents/old.pdf'],Storage::disk('local')->allFiles());
-        $this->assertSame('documents/old.pdf',$item->refresh()->file_path);
+        $this->assertSame(['documents/old.pdf'], Storage::disk('local')->allFiles());
+        $this->assertSame('documents/old.pdf', $item->refresh()->file_path);
     }
 }

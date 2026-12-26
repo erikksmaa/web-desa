@@ -50,13 +50,12 @@ class PublicSettingsIntegrationTest extends TestCase
         $this->get(route('home'))->assertSeeText('After Change')->assertDontSeeText('Before Change');
     }
 
-    public function test_admin_links_are_active_and_user_management_stays_disabled(): void
+    public function test_admin_links_are_active(): void
     {
         $this->actingAs(User::factory()->create());
         $response = $this->get(route('admin.dashboard'))->assertOk();
-        foreach (['admin.village-profile.edit', 'admin.village-officials.index', 'admin.banners.index'] as $route) {
+        foreach (['admin.village-profile.edit', 'admin.village-officials.index', 'admin.banners.index', 'admin.users.index'] as $route) {
             $response->assertSee(route($route), false);
         }
-        $this->get('/admin/users')->assertNotFound();
     }
 }

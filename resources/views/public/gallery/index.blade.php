@@ -1,5 +1,5 @@
 @extends('layouts.public')
-@section('title', 'Galeri — '.config('app.name'))
+@section('title', 'Galeri — '.$siteSettings->get('site.name', config('app.name')))
 @section('content')
 <x-public.page-header title="Galeri Desa" eyebrow="Cerita dalam gambar" description="Dokumentasi kegiatan, pelayanan, pembangunan, dan kebersamaan warga desa." variant="gallery" />
 <div class="container public-section"><div class="public-gallery-grid public-gallery-grid--index">

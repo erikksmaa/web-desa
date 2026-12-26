@@ -100,7 +100,7 @@ class UiAccessibilityTest extends TestCase
     public function test_important_admin_forms_have_unique_labels_and_valid_descriptions(): void
     {
         $this->actingAs(User::factory()->create());
-        $routes = ['admin.village-profile.edit', 'admin.news.create', 'admin.announcements.create', 'admin.agendas.create', 'admin.documents.create', 'admin.gallery.create', 'admin.village-officials.create', 'admin.banners.create'];
+        $routes = ['admin.village-profile.edit', 'admin.news.create', 'admin.announcements.create', 'admin.agendas.create', 'admin.documents.create', 'admin.gallery.create', 'admin.village-officials.create', 'admin.banners.create', 'admin.users.create', 'admin.account.edit'];
         foreach ($routes as $route) {
             $dom = $this->dom($this->get(route($route))->assertOk()->getContent());
             foreach ($dom->query('//main//input[not(@type="hidden")] | //main//select | //main//textarea') as $field) {

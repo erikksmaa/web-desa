@@ -12,7 +12,7 @@
             }
         } catch (error) {}
     </script>
-    @vite(['resources/css/app.css', 'resources/css/admin.css', 'resources/js/app.js'])
+    @vite(['resources/css/admin.css', 'resources/js/admin.js'])
     @stack('styles')
 </head>
 <body class="admin-body">

@@ -23,9 +23,9 @@ class StoreNewsCategoryRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:150'],
-            'description' => ['nullable', 'string'],
+            'description' => ['nullable', 'string', 'max:10000'],
             'is_active' => ['required', 'boolean'],
-            'sort_order' => ['required', 'integer', 'min:0'],
+            'sort_order' => ['required', 'integer', 'min:0', 'max:4294967295'],
         ];
     }
 }

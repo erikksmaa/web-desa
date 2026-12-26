@@ -1,5 +1,5 @@
 @extends('layouts.public')
-@section('title', $album->title.' — '.config('app.name'))
+@section('title', $album->title.' — '.$siteSettings->get('site.name', config('app.name')))
 @section('description', \Illuminate\Support\Str::limit($album->description,155))
 @section('content')
 <div class="container public-section public-gallery-album">

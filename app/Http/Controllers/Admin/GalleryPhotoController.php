@@ -54,6 +54,6 @@ class GalleryPhotoController extends Controller
         });
         FileUploads::remove('public', [$path]);
 
-        return to_route('admin.gallery.edit', $galleryAlbum)->with('success','Foto berhasil dihapus permanen.');
+        return to_route('admin.gallery.edit', $galleryAlbum)->with('success', 'Foto berhasil dihapus permanen.');
     }
 }

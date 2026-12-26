@@ -98,14 +98,15 @@ class AdminFoundationTest extends TestCase
         });
     }
 
-    public function test_sidebar_represents_future_modules_without_dead_links(): void
+    public function test_sidebar_links_every_module_without_dead_links(): void
     {
         $response = $this->actingAs(User::factory()->create())->get(route('admin.dashboard'));
 
         $response->assertOk()
             ->assertSeeTextInOrder(['Utama', 'Dashboard', 'Konten', 'Berita', 'Pengumuman', 'Informasi', 'Agenda', 'Berkas', 'Galeri', 'Profil Desa', 'Informasi Desa', 'Perangkat Desa', 'Tampilan', 'Banner', 'Sistem', 'Pengguna'])
             ->assertDontSee('href="#"', false)
-            ->assertSee('aria-disabled="true"', false)
+            ->assertSee(route('admin.users.index'), false)
+            ->assertDontSee('aria-disabled="true"', false)
             ->assertSee('aria-current="page"', false);
     }
 

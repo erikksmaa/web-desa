@@ -14,9 +14,9 @@ final class FileUploads
         return ['file', 'extensions:pdf,doc,docx,xls,xlsx', 'mimes:pdf,doc,docx,xls,xlsx', 'max:'.$kilobytes];
     }
 
-    public static function imageRules(): array
+    public static function imageRules(int $kilobytes = 5120): array
     {
-        return ['image', 'extensions:jpg,jpeg,png,webp', 'mimes:jpg,jpeg,png,webp', 'max:5120'];
+        return ['image', 'extensions:jpg,jpeg,png,webp', 'mimes:jpg,jpeg,png,webp', 'max:'.$kilobytes];
     }
 
     public static function store(UploadedFile $file, string $disk, string $directory, string $field): string

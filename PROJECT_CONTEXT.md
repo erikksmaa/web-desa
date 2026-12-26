@@ -419,3 +419,18 @@ Phase 14B replaces the conservative public presentation with a design derived di
 Public styling remains in resources/css/public.css and is organized by tokens, navigation, hero, section rhythm, content types, profile, gallery, footer and responsive rules. The shared Blade components continue to serve homepage and listing views. The News index selects the first row already present in its paginator as the visual feature and removes it from that page's grid; no controller query changes. Prototype HTML, CSS, logo and photographs remain untouched in resources/views/desaku and are not served by production templates.
 
 Rendered review used local Microsoft Edge screenshots for Homepage desktop/mobile, Profile desktop, News desktop and Gallery desktop after the UI automation kernel failed twice. Review found and corrected a narrow Gallery empty state, mobile menu icon visibility and oversized footer/component headings. Final source and rendered review cover breakpoints at 390, 768/992 behavior through CSS, and 1440 desktop; a real-device interaction pass remains appropriate before production release. Phase 14B adds no route, controller, model, migration, dependency, admin workflow or JavaScript changes.
+
+
+## Foundation hardening — 2026-12-26
+
+This section supersedes earlier statements where they differ.
+
+- **Accounts:** `admin.users.*` manages administrators and `admin.account.*` lets the signed-in administrator change their own details after confirming the current password. An administrator cannot edit or delete their own account through `admin.users.*`. `php artisan admin:create` provisions the first production account. Passwords need at least 10 characters with letters and numbers (`Password::defaults()`). The `auth.session` middleware signs out other sessions after a password change.
+- **Routes:** `/admin` redirects to the dashboard, login returns to the page originally requested, and logout goes to the public homepage.
+- **Language:** validation, authentication and pagination text lives in `lang/id`. Add new field names to `attributes` in `lang/id/validation.php`.
+- **Listings:** every GET filter is validated in the controller. Public news supports `search` and `category`; the featured item is hidden while filtering.
+- **Counters:** view and download counters do not change `updated_at`.
+- **News persistence** follows the same `persist()` pattern and `FileUploads`/`PublicationDate` helpers as the other modules.
+- **Safety:** `SecurityHeaders` applies to every response. Eloquent strict mode is on outside production, so lazy loading and missing attributes fail early. Destructive database commands are prohibited in production.
+- **Frontend:** public and admin pages have separate CSS and JavaScript entry points; `shared.css` holds the common tokens and controls. Poppins is bundled through `@fontsource/poppins`. SweetAlert2 loads only on admin pages and replaces the earlier Bootstrap confirmation modal.
+- **Metadata and errors:** public pages emit canonical and Open Graph tags and use the CMS site name in titles. `resources/views/errors` is standalone so it works without a database or built assets.

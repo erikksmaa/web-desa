@@ -20,7 +20,7 @@ class StoreDocumentRequest extends FormRequest
 
         return [
             'title' => ['required', 'string', 'max:255'],
-            'description' => ['nullable', 'string'],
+            'description' => ['nullable', 'string', 'max:10000'],
             'document_category_id' => ['required', 'integer', Rule::exists('document_categories', 'id')->where(fn ($q) => $q->where(fn ($q) => $q->where('is_active', true)->when($currentCategory, fn ($q) => $q->orWhere('id', $currentCategory))))],
             'file' => [$this->route('document') ? 'nullable' : 'required', ...FileUploads::documentRules(15360)],
             'status' => ['required', Rule::in([Document::STATUS_DRAFT, Document::STATUS_PUBLISHED])],

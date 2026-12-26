@@ -1,7 +1,11 @@
 @extends('layouts.public')
 
-@section('title', $news->title.' — '.config('app.name'))
+@section('title', $news->title.' — '.$siteSettings->get('site.name', config('app.name')))
 @section('description', $news->excerpt ?: \Illuminate\Support\Str::limit($news->content, 155))
+@section('og_type', 'article')
+@if ($news->thumbnail && Storage::disk('public')->exists($news->thumbnail))
+@section('og_image', url(Storage::disk('public')->url($news->thumbnail)))
+@endif
 
 @section('content')
     <article>
@@ -25,7 +29,7 @@
 
         <div class="container public-article-container py-5">
             @if ($news->thumbnail && Storage::disk('public')->exists($news->thumbnail))
-                <img class="public-article-image mb-5" src="{{ \Illuminate\Support\Facades\Storage::url($news->thumbnail) }}" alt="{{ $news->title }}">
+                <img class="public-article-image mb-5" src="{{ Storage::disk('public')->url($news->thumbnail) }}" alt="{{ $news->title }}">
             @endif
             <div class="public-article-content public-plain-text public-reading-text">{{ $news->content }}</div>
         </div>

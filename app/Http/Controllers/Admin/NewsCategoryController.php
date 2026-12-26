@@ -8,15 +8,17 @@ use App\Http\Requests\Admin\UpdateNewsCategoryRequest;
 use App\Models\NewsCategory;
 use App\Support\UniqueSlug;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class NewsCategoryController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
+        $filters = $request->validate(['search' => 'nullable|string|max:255']);
         $categories = NewsCategory::query()
             ->withCount('news')
-            ->when(request('search'), fn ($query, string $search) => $query->where('name', 'like', '%'.$search.'%'))
+            ->when($filters['search'] ?? null, fn ($query, string $search) => $query->where('name', 'like', '%'.$search.'%'))
             ->orderBy('sort_order')
             ->orderBy('name')
             ->paginate(15)

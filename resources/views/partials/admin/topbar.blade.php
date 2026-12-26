@@ -6,13 +6,13 @@
             <p class="admin-topbar-eyebrow mb-0">Panel administrasi</p>
             <p class="admin-topbar-context mb-0">@yield('page-context', 'Panel Admin')</p>
         </div>
-        <div class="admin-user d-none d-sm-flex align-items-center gap-2">
+        <a class="admin-user d-flex align-items-center gap-2" href="{{ route('admin.account.edit') }}" aria-label="Akun saya: {{ auth()->user()->name }}">
             <span class="admin-user-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
-            <div class="text-start">
+            <div class="text-start d-none d-sm-block">
             <p class="mb-0 small fw-semibold">{{ auth()->user()->name }}</p>
             <p class="mb-0 admin-metadata">Administrator</p>
             </div>
-        </div>
+        </a>
         <form method="POST" action="{{ route('admin.logout') }}" data-logout-form>
             @csrf
             <button class="btn btn-outline-secondary btn-sm admin-logout-button" type="submit"><x-admin.icon name="logout" /> <span class="d-none d-md-inline">Keluar</span></button>

@@ -96,7 +96,7 @@ class GalleryController extends Controller
             throw $e;
         }
         if ($request->hasFile('cover') && $oldCover && ! $album->photos()->where('image_path', $oldCover)->exists()) {
-            FileUploads::remove('public',[$oldCover]);
+            FileUploads::remove('public', [$oldCover]);
         }
     }
 }

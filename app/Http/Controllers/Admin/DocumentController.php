@@ -85,7 +85,7 @@ class DocumentController extends Controller
             throw $e;
         }
         if ($new) {
-            FileUploads::remove('local',[$old]);
+            FileUploads::remove('local', [$old]);
         }
     }
 }

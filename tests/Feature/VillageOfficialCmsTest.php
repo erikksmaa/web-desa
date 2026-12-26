@@ -95,6 +95,6 @@ class VillageOfficialCmsTest extends TestCase
             VillageOfficial::flushEventListeners();
         }
         $this->assertTrue($head->refresh()->is_village_head);
-        $this->assertSame([],Storage::disk('public')->allFiles());
+        $this->assertSame([], Storage::disk('public')->allFiles());
     }
 }

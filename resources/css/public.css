@@ -26,7 +26,7 @@
     --bs-primary-rgb: 31, 105, 68;
     background: var(--desa-bg);
     color: var(--desa-text);
-    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: "Poppins", system-ui, sans-serif;
 }
 .public-body .container { width: min(100% - 2rem, 1240px); max-width: 1240px; }
 .public-body main { overflow: hidden; }
@@ -57,9 +57,9 @@
 .public-brand-copy { display: flex; min-width: 0; flex-direction: column; gap: .05rem; }
 .public-site-name { max-width: 16rem; overflow-wrap: anywhere; color: var(--desa-green-900); font-size: 1rem; font-weight: 800; line-height: 1.25; }
 .public-brand-description { color: var(--desa-muted); font-size: .68rem; font-weight: 500; letter-spacing: .025em; }
-.public-navbar .nav-link { position: relative; justify-content: center; min-height: 3rem; padding-inline: .8rem !important; color: var(--desa-text); font-size: .88rem; font-weight: 650; }
+.public-navbar .nav-link { position: relative; justify-content: center; min-height: 3rem; padding-inline: .5rem !important; color: var(--desa-text); font-size: .88rem; font-weight: 650; }
 .public-navbar .nav-link::after { border-top-color: currentColor; }
-.public-navbar .navbar-nav > .nav-item > .nav-link::before { position: absolute; right: .8rem; bottom: .3rem; left: .8rem; height: 2px; border-radius: 2px; background: var(--desa-orange-500); content: ""; opacity: 0; transform: scaleX(.3); transition: opacity .18s ease, transform .18s ease; }
+.public-navbar .navbar-nav > .nav-item > .nav-link::before { position: absolute; right: .5rem; bottom: .3rem; left: .5rem; height: 2px; border-radius: 2px; background: var(--desa-orange-500); content: ""; opacity: 0; transform: scaleX(.3); transition: opacity .18s ease, transform .18s ease; }
 .public-navbar .navbar-nav > .nav-item > .nav-link:hover,.public-navbar .navbar-nav > .nav-item > .nav-link.active { color: var(--desa-green-700); }
 .public-navbar .navbar-nav > .nav-item > .nav-link.active { font-weight: 800; text-decoration: none; }
 .public-navbar .navbar-nav > .nav-item > .nav-link:hover::before,.public-navbar .navbar-nav > .nav-item > .nav-link.active::before { opacity: 1; transform: scaleX(1); }

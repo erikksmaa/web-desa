@@ -39,7 +39,7 @@ class AuthController extends Controller
         RateLimiter::clear($key);
         $request->session()->regenerate();
 
-        return redirect()->route('admin.dashboard')->with('success', 'Selamat datang. Anda berhasil masuk ke panel admin.');
+        return redirect()->intended(route('admin.dashboard'))->with('success', 'Selamat datang. Anda berhasil masuk ke panel admin.');
     }
 
     public function logout(Request $request): RedirectResponse
@@ -48,6 +48,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('admin.login')->with('success', 'Anda telah keluar.');
+        return to_route('home');
     }
 }

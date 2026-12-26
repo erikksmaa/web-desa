@@ -1,5 +1,5 @@
 @extends('layouts.public')
-@section('title', $agenda->title.' — '.config('app.name'))
+@section('title', $agenda->title.' — '.$siteSettings->get('site.name', config('app.name')))
 @section('description', \Illuminate\Support\Str::limit($agenda->description,155))
 @section('content')
 <article class="container public-article-container py-5">

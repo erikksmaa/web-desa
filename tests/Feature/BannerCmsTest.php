@@ -103,6 +103,6 @@ class BannerCmsTest extends TestCase
             Banner::flushEventListeners();
         }
         $this->assertSame('banners/old.png', $banner->refresh()->image_path);
-        $this->assertSame(['banners/old.png'],Storage::disk('public')->allFiles());
+        $this->assertSame(['banners/old.png'], Storage::disk('public')->allFiles());
     }
 }
