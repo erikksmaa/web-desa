@@ -23,7 +23,7 @@ class VillageSettingsTest extends TestCase
 
     public function test_approved_fields_are_saved_without_arbitrary_keys_or_head_identity(): void
     {
-        $data = ['site_name' => 'Desa Uji', 'vision' => 'Visi baru', 'mission' => "Misi satu\nMisi dua", 'history' => 'Sejarah', 'head_welcome' => 'Sambutan', 'address' => 'Alamat', 'phone' => '+62 (021) 123', 'email' => 'desa@example.com', 'facebook' => 'https://facebook.com/desauji', 'map_url' => 'https://www.google.com/maps/embed?pb=abc', 'footer_description' => 'Footer', 'key' => 'evil', 'type' => 'json', 'group' => 'evil', 'village.head_name' => 'Injected'];
+        $data = ['site_name' => 'Desa Uji', 'vision' => 'Visi baru', 'mission' => "Misi satu\nMisi dua", 'history' => 'Sejarah', 'head_welcome' => 'Sambutan', 'address' => 'Alamat', 'phone' => '+62 (021) 123', 'email' => 'desa@example.com', 'facebook' => 'https://facebook.com/desauji', 'map_url' => 'https://www.google.com/maps/embed?pb=abc', 'footer_description' => 'Footer', 'area' => '4.170.000 m²', 'population' => '8.659 jiwa', 'border_north' => 'Laut Jawa', 'key' => 'evil', 'type' => 'json', 'group' => 'evil', 'village.head_name' => 'Injected'];
         $this->actingAs(User::factory()->create())->patch(route('admin.village-profile.update'), $data)->assertSessionHasNoErrors()->assertRedirect(route('admin.village-profile.edit'));
         foreach (SiteSettings::FIELDS as $field => [$key, $type, $group]) {
             if (in_array($field, ['logo', 'sotk'])) {
@@ -33,7 +33,7 @@ class VillageSettingsTest extends TestCase
         }
         $this->assertDatabaseMissing('settings', ['key' => 'evil']);
         $this->assertDatabaseMissing('settings', ['key' => 'village.head_name']);
-        $this->assertDatabaseCount('settings', 14);
+        $this->assertDatabaseCount('settings', 20);
         $this->get(route('admin.village-profile.edit'))->assertSee('Desa Uji');
     }
 

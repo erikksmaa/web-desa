@@ -10,8 +10,7 @@
 <body class="admin-body admin-login">
     <main class="admin-login__panel">
         <div class="admin-brand-wrap">
-            <x-village-mark class="admin-brand-mark" />
-            <p class="admin-brand mb-0">{{ config('app.name') }}</p>
+            <x-village-logo class="admin-login__logo" :alt="config('app.name')" />
         </div>
         <div class="admin-login__form">
             <h1>Masuk Admin</h1>
@@ -26,7 +25,7 @@
         </div>
         <a href="{{ route('home') }}">Kembali ke beranda</a>
     </main>
-    <div class="admin-login__scene" aria-hidden="true"><x-village-scene /></div>
+    <div class="admin-login__scene" aria-hidden="true"></div>
     @include('partials.admin.feedback')
 </body>
 </html>

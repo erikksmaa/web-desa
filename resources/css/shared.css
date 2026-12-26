@@ -1,31 +1,32 @@
 :root {
-    /* Palet cat perahu: biru lambung, merah, kuning, dan putih. */
-    --hull: #1546a0;
-    --hull-deep: #0f357c;
-    --ink: #0c2340;
-    --slate: #4d5f75;
-    --flag: #c8321f;
-    --sun: #ffc72c;
-    --tide: #eaf2f7;
-    --line: #d3dfe8;
+    /* Palet dari rancangan awal Desa Kaliprau: hijau daun, kuning, dan oranye logo. */
+    --leaf: #17794a;
+    --leaf-dark: #2c5530;
+    --leaf-deep: #1e3f23;
+    --ink: #1d2b20;
+    --slate: #566459;
+    --amber: #f8b500;
+    --rust: #b64a0b;
+    --mist: #f1f7f1;
+    --line: #dbe6dc;
     --paper: #fff;
-    --color-primary: var(--hull);
-    --color-primary-dark: var(--hull-deep);
+    --color-primary: var(--leaf);
+    --color-primary-dark: var(--leaf-dark);
     --color-text: var(--ink);
     --color-muted: var(--slate);
     --color-surface: var(--paper);
     --color-border: var(--line);
-    --radius: .5rem;
-    --bs-primary-rgb: 21, 70, 160;
+    --radius: .75rem;
+    --bs-primary-rgb: 23, 121, 74;
     --bs-border-radius: var(--radius);
     --bs-body-color: var(--ink);
     --bs-body-bg: var(--paper);
     --bs-border-color: var(--line);
-    --bs-link-color: var(--hull);
-    --bs-link-color-rgb: 21, 70, 160;
-    --bs-link-hover-color-rgb: 15, 53, 124;
-    --bs-link-hover-color: var(--hull-deep);
-    --bs-body-font-family: "Anek Latin", system-ui, sans-serif;
+    --bs-link-color: var(--leaf);
+    --bs-link-color-rgb: 23, 121, 74;
+    --bs-link-hover-color-rgb: 44, 85, 48;
+    --bs-link-hover-color: var(--leaf-dark);
+    --bs-body-font-family: "Poppins", system-ui, sans-serif;
 }
 
 body {
@@ -74,14 +75,14 @@ img {
     --bs-btn-hover-border-color: var(--color-primary);
     --bs-btn-active-bg: var(--color-primary-dark);
     --bs-btn-active-border-color: var(--color-primary-dark);
-    --bs-btn-focus-shadow-rgb: 21, 70, 160;
+    --bs-btn-focus-shadow-rgb: 23, 121, 74;
 }
 .pagination {
     --bs-pagination-color: var(--color-primary);
     --bs-pagination-hover-color: var(--color-primary-dark);
     --bs-pagination-active-bg: var(--color-primary);
     --bs-pagination-active-border-color: var(--color-primary);
-    --bs-pagination-focus-box-shadow: 0 0 0 .2rem rgb(21 70 160 / 15%);
+    --bs-pagination-focus-box-shadow: 0 0 0 .2rem rgb(23 121 74 / 15%);
     flex-wrap: wrap;
     gap: .125rem;
 }
@@ -119,11 +120,11 @@ img {
     --bs-btn-hover-border-color: var(--color-primary-dark);
     --bs-btn-active-bg: var(--color-primary-dark);
     --bs-btn-active-border-color: var(--color-primary-dark);
-    --bs-btn-focus-shadow-rgb: 21, 70, 160;
+    --bs-btn-focus-shadow-rgb: 23, 121, 74;
 }
 .form-control:focus, .form-select:focus {
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 .2rem rgb(21 70 160 / 15%);
+    box-shadow: 0 0 0 .2rem rgb(23 121 74 / 15%);
 }
 
 .btn-outline-secondary {

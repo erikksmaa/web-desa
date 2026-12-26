@@ -1,4 +1,4 @@
-@props(['title', 'description' => null])
+@props(['title', 'description' => null, 'icon' => null])
 <header class="public-page-header">
     <div class="container public-page-header__inner">
         <x-public.breadcrumb :items="[$title => null]" />

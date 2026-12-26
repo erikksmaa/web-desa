@@ -25,11 +25,12 @@ class PublicSettingsIntegrationTest extends TestCase
             $this->setting($key, $value);
         }
         foreach (['home', 'profile.index', 'profile.organization', 'profile.officials', 'news.index', 'announcements.index', 'agendas.index', 'documents.index', 'gallery.index'] as $route) {
-            $response = $this->get(route($route))->assertOk()->assertSeeText('Desa Dinamis')->assertSeeText('Jalan Desa 1')->assertSeeText('Footer dinamis')->assertSee('mailto:desa@example.com', false)->assertSee('https://facebook.com/desauji')->assertSee('referrerpolicy="no-referrer"', false)->assertSee(Storage::disk('public')->url('settings/logo/logo.png'))->assertDontSee('href="#"', false);
+            $response = $this->get(route($route))->assertOk()->assertSeeText('Desa Dinamis')->assertSeeText('Jalan Desa 1')->assertSeeText('Footer dinamis')->assertSee('mailto:desa@example.com', false)->assertSee('https://facebook.com/desauji')->assertSee(Storage::disk('public')->url('settings/logo/logo.png'))->assertDontSee('href="#"', false);
             foreach (['profile.index', 'profile.organization', 'profile.officials'] as $profile) {
                 $response->assertSee(route($profile), false);
             }
         }
+        $this->get(route('profile.index'))->assertSeeText('Peta Lokasi')->assertSee('referrerpolicy="no-referrer"', false);
     }
 
     public function test_missing_optional_settings_and_untrusted_existing_values_are_safe(): void
@@ -40,6 +41,7 @@ class PublicSettingsIntegrationTest extends TestCase
             $this->setting($key, $value);
         }
         $this->get(route('home'))->assertOk()->assertSee('&lt;script&gt;name()', false)->assertDontSee('<script>name()', false)->assertDontSee('<script>footer()', false)->assertDontSee('<img src=x', false)->assertDontSee('javascript:', false)->assertDontSee('<iframe', false)->assertDontSee('src="/storage/missing.png"', false);
+        $this->get(route('profile.index'))->assertOk()->assertDontSee('<iframe', false);
     }
 
     public function test_settings_edits_are_visible_on_next_request_without_stale_cache(): void

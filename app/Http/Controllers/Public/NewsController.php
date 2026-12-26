@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Models\Announcement;
 use App\Models\News;
 use App\Models\NewsCategory;
 use Illuminate\Http\Request;
@@ -25,7 +26,9 @@ class NewsController extends Controller
         $categories = NewsCategory::whereHas('news', fn ($q) => $q->published())->orderBy('sort_order')->orderBy('name')->pluck('name', 'id');
         $isFiltered = (bool) array_filter($filters);
 
-        return view('public.news.index', compact('newsItems', 'categories', 'isFiltered'));
+        $announcements = Announcement::published()->orderByDesc('published_at')->orderByDesc('id')->limit(5)->get();
+
+        return view('public.news.index', compact('newsItems', 'categories', 'isFiltered', 'announcements'));
     }
 
     public function show(string $slug): View

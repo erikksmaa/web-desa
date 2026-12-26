@@ -15,7 +15,9 @@ class ProfileController extends Controller
 
     public function organization(): View
     {
-        return view('public.profile.organization');
+        $officials = VillageOfficial::active()->orderBy('sort_order')->orderBy('id')->get();
+
+        return view('public.profile.organization', compact('officials'));
     }
 
     public function officials(): View

@@ -3,7 +3,7 @@
 @section('title', 'Dashboard')
 
 @section('content')
-    <x-admin.page-header title="Dashboard" subtitle="Ringkasan isi website {{ config('app.name') }}. Data yang sudah dihapus tidak dihitung.">
+    <x-admin.page-header title="Dashboard" subtitle="Ringkasan isi website desa. Data yang sudah dihapus tidak dihitung.">
         <x-slot:actions>
             <div class="d-flex flex-wrap gap-2">
                 <a class="btn btn-primary" href="{{ route('admin.news.create') }}"><x-admin.icon name="plus" /> Tulis berita</a>

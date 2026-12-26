@@ -3,7 +3,7 @@
 <div class="row g-5">
 <div class="col-lg-4">
 <div class="public-footer-brand">
-@if ($logo = $siteSettings->image('site.logo'))<img class="public-footer-logo" src="{{ $logo }}" alt="Logo {{ $siteSettings->get('site.name', config('app.name')) }}">@else<x-village-mark class="public-footer-logo" />@endif
+@if ($logo = $siteSettings->image('site.logo'))<img class="public-footer-logo" src="{{ $logo }}" alt="">@else<x-village-logo class="public-footer-wordmark" />@endif
 <h2>{{ $siteSettings->get('site.name', config('app.name')) }}</h2>
 </div>
 @if ($description = $siteSettings->get('footer.description'))<p class="public-plain-text public-footer-description">{{ $description }}</p>@elseif ($tagline = $siteSettings->get('site.tagline'))<p class="public-footer-description">{{ $tagline }}</p>@endif
@@ -29,6 +29,5 @@
 @endif
 </div>
 </div>
-@if (\App\Support\SafeUrl::map($map = $siteSettings->get('map.embed_url')))<div class="container pb-5"><div class="public-footer-map"><iframe class="public-map" src="{{ $map }}" title="Peta lokasi {{ $siteSettings->get('site.name', config('app.name')) }}" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups" allowfullscreen></iframe></div></div>@endif
 <div class="public-footer-bottom"><div class="container d-flex flex-wrap justify-content-between gap-2"><p class="mb-0">&copy; {{ date('Y') }} {{ $siteSettings->get('site.name', config('app.name')) }}.</p></div></div>
 </footer>

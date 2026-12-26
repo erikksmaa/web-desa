@@ -14,4 +14,13 @@
 @endif
 </div>
 </div>
+@if ($officials->isNotEmpty())
+<section class="public-board" aria-labelledby="organization-officials">
+    <div class="container public-section">
+        <x-public.section-heading id="organization-officials" icon="users" title="Aparat Pemerintah Desa" />
+        @include('public.profile.officials-grid', ['withBiography' => false])
+        <div class="public-more"><a class="btn btn-outline-primary" href="{{ route('profile.officials') }}">Lihat profil perangkat desa</a></div>
+    </div>
+</section>
+@endif
 @endsection

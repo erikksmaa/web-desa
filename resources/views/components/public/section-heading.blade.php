@@ -1,8 +1,5 @@
-@props(['id', 'title', 'url' => null, 'linkLabel' => 'Lihat semua', 'description' => null])
+@props(['id', 'title', 'icon' => null, 'description' => null])
 <div class="public-section-heading">
-    <div>
-        <h2 id="{{ $id }}">{{ $title }}</h2>
-        @if ($description)<p>{{ $description }}</p>@endif
-    </div>
-    @if ($url)<a href="{{ $url }}" class="public-text-link">{{ $linkLabel }}<span class="visually-hidden"> {{ strtolower($title) }}</span></a>@endif
+    <h2 id="{{ $id }}">@if ($icon)<x-admin.icon :name="$icon" />@endif{{ $title }}</h2>
+    @if ($description)<p>{{ $description }}</p>@endif
 </div>

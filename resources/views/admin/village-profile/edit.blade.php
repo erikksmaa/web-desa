@@ -17,6 +17,13 @@
 <x-admin.form.textarea name="history" label="Sejarah Desa" :value="$settings->get('village.history')"  rows="6"  />
 <x-admin.form.textarea name="head_welcome" label="Sambutan Kepala Desa" :value="$settings->get('village.head_welcome')"  rows="6"  />
 </x-admin.card></div>
+<div class="mb-4"><x-admin.card title="Wilayah">
+<div class="row">
+@foreach (['area' => ['Luas desa', 'village.area', 'Contoh: 4.170.000 m²'], 'population' => ['Jumlah penduduk', 'village.population', 'Contoh: 8.659 jiwa'], 'border_north' => ['Batas utara', 'village.border_north', null], 'border_east' => ['Batas timur', 'village.border_east', null], 'border_south' => ['Batas selatan', 'village.border_south', null], 'border_west' => ['Batas barat', 'village.border_west', null]] as $field => [$label, $key, $help])
+<div class="col-md-6"><x-admin.form.input :name="$field" :label="$label" :value="$settings->get($key)" :help="$help" maxlength="150" /></div>
+@endforeach
+</div>
+</x-admin.card></div>
 <div class="mb-4"><x-admin.card title="Kontak">
 <x-admin.form.textarea name="address" label="Alamat" :value="$settings->get('village.address')"  rows="6"  />
 <x-admin.form.input name="phone" label="Telepon" :value="$settings->get('village.phone')"    />

@@ -1,7 +1,7 @@
 <aside class="admin-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="admin-sidebar" aria-labelledby="admin-sidebar-label">
     <div class="offcanvas-header admin-sidebar-header">
         <div class="admin-brand-wrap">
-            <x-village-mark class="admin-brand-mark" />
+            <span class="admin-brand-mark"><img src="{{ Vite::asset('resources/images/melati.png') }}" alt=""></span>
             <div class="admin-brand-copy">
                 <p class="admin-brand mb-0" id="admin-sidebar-label">{{ config('app.name') }}</p>
                 <p class="admin-metadata mb-0">Panel admin</p>
