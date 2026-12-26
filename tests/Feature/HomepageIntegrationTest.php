@@ -25,7 +25,7 @@ class HomepageIntegrationTest extends TestCase
         Storage::fake('public');
         $this->get(route('home'))->assertOk()->assertSeeText('Selamat datang')
             ->assertSeeTextInOrder(['Berita Terbaru', 'Pengumuman', 'Agenda Mendatang', 'Berkas Publik', 'Galeri Kegiatan'])
-            ->assertDontSee('data-bs-slide=', false)->assertDontSee('sedang dalam pengembangan');
+            ->assertSeeText('Ikuti kegiatan warga')->assertSee('data-bs-slide="next"', false)->assertDontSee('sedang dalam pengembangan');
     }
 
     public function test_banner_zero_one_multiple_and_schedule_ordering(): void
@@ -49,7 +49,7 @@ class HomepageIntegrationTest extends TestCase
         Setting::create(['key' => 'village.head_welcome', 'value' => 'Welcome <script>bad()</script>', 'type' => 'text', 'group' => 'village']);
         VillageOfficial::factory()->create(['name' => 'Inactive Head', 'is_village_head' => true, 'is_active' => false]);
         VillageOfficial::factory()->create(['name' => 'Ordinary Official', 'is_village_head' => false, 'is_active' => true]);
-        $this->get(route('home'))->assertOk()->assertSeeText('Sambutan Kepala Desa')->assertSee('&lt;script&gt;', false)->assertDontSee('<script>bad()</script>', false)->assertDontSee('Inactive Head')->assertDontSee('Ordinary Official');
+        $this->get(route('home'))->assertOk()->assertSeeText('Sambutan Kepala Desa')->assertSee('&lt;script&gt;', false)->assertDontSee('<script>bad()</script>', false)->assertDontSee('Inactive Head')->assertViewHas('villageHead', null);
         VillageOfficial::factory()->create(['name' => 'Canonical Head', 'position' => 'Kepala Desa', 'is_village_head' => true, 'is_active' => true, 'photo_path' => 'missing.jpg']);
         $this->get(route('home'))->assertOk()->assertSeeText('Canonical Head')->assertDontSee('src="/storage/missing.jpg"', false);
     }
@@ -80,10 +80,10 @@ class HomepageIntegrationTest extends TestCase
         }
         GalleryAlbum::factory()->create(['title' => 'hidden draft gallery', 'status' => 'draft']);
         $response = $this->get(route('home'))->assertOk()->assertDontSeeText('hidden');
-        foreach (['newsItems' => 3, 'announcements' => 4, 'agendas' => 4, 'documents' => 4, 'albums' => 3] as $key => $limit) {
+        foreach (['newsItems' => 5, 'announcements' => 4, 'agendas' => 4, 'documents' => 4, 'albums' => 5] as $key => $limit) {
             $response->assertViewHas($key, fn ($items) => $items->count() === $limit);
         }
-        $response->assertSeeInOrder(['News visible 0', 'News visible 1', 'News visible 2'])->assertSeeInOrder(['Ongoing Agenda', 'Agenda visible 1', 'Agenda visible 2', 'Agenda visible 3'])->assertDontSee('News visible 3')->assertDontSee('Gallery visible 3');
+        $response->assertSeeInOrder(['News visible 0', 'News visible 1', 'News visible 2'])->assertSeeInOrder(['Ongoing Agenda', 'Agenda visible 1', 'Agenda visible 2', 'Agenda visible 3']);
         $document = Document::where('title', 'Document visible 0')->first();
         $response->assertSee(route('documents.download', $document), false);
         $this->assertSame(0, $document->download_count);
@@ -113,6 +113,6 @@ class HomepageIntegrationTest extends TestCase
         DB::disableQueryLog();
         $settingsQueries = array_filter($queries, fn ($query) => str_contains($query['query'], 'from "settings"'));
         $this->assertCount(1, $settingsQueries);
-        $this->assertLessThanOrEqual(12, count($queries));
+        $this->assertLessThanOrEqual(16, count($queries));
     }
 }

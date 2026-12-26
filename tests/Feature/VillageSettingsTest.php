@@ -33,7 +33,7 @@ class VillageSettingsTest extends TestCase
         }
         $this->assertDatabaseMissing('settings', ['key' => 'evil']);
         $this->assertDatabaseMissing('settings', ['key' => 'village.head_name']);
-        $this->assertDatabaseCount('settings', 20);
+        $this->assertDatabaseCount('settings', 23);
         $this->get(route('admin.village-profile.edit'))->assertSee('Desa Uji');
     }
 

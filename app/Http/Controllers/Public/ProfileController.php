@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
 use App\Models\VillageOfficial;
+use App\Support\OrganizationChart;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -17,7 +18,7 @@ class ProfileController extends Controller
     {
         $officials = VillageOfficial::active()->orderBy('sort_order')->orderBy('id')->get();
 
-        return view('public.profile.organization', compact('officials'));
+        return view('public.profile.organization', compact('officials') + ['chart' => OrganizationChart::group($officials)]);
     }
 
     public function officials(): View

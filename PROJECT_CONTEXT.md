@@ -434,3 +434,16 @@ This section supersedes earlier statements where they differ.
 - **Safety:** `SecurityHeaders` applies to every response. Eloquent strict mode is on outside production, so lazy loading and missing attributes fail early. Destructive database commands are prohibited in production.
 - **Frontend:** public and admin pages have separate CSS and JavaScript entry points; `shared.css` holds the common tokens and controls. Poppins is bundled through `@fontsource/poppins`. SweetAlert2 loads only on admin pages and replaces the earlier Bootstrap confirmation modal.
 - **Metadata and errors:** public pages emit canonical and Open Graph tags and use the CMS site name in titles. `resources/views/errors` is standalone so it works without a database or built assets.
+
+## Public website enrichment — 2026-12-26
+
+This section supersedes earlier statements where they differ.
+
+- **Sliders:** the homepage hero always has slides. Active banners come first; without any, three built-in slides are used. Inner page headers rotate gallery photos from `HeaderPhotos`, or the photos passed as `:photos`. Every automatic movement has a pause button and stays still under `prefers-reduced-motion`.
+- **News ticker:** `partials/public/ticker` shows the latest published titles on every public page, so tests about listings should assert on view data instead of page text.
+- **Search:** `/cari` and `/cari/saran` use `SiteSearch`, which only returns published or active content. Add new public modules there.
+- **Homepage limits:** 5 news, 5 albums and 6 officials.
+- **Agenda calendar:** `AgendaCalendar` builds the month grid; `/agenda?bulan=YYYY-MM` selects the month.
+- **Organisation chart:** when no chart image is uploaded, the page draws one from active officials (`OrganizationChart`).
+- **Visitor counter:** `CountVisitor` wraps the public pages. A visitor is counted once a day by a keyed hash of date, IP and browser; the IP itself is never stored and known bots are skipped. A counter failure never breaks a page.
+- **Sample content:** `DemoContent` installs and removes `database/demo`. Its manifest is stored in the `demo.manifest` setting, and photo credits in `demo.credits`.

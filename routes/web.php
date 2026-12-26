@@ -21,26 +21,32 @@ use App\Http\Controllers\Public\AnnouncementController;
 use App\Http\Controllers\Public\DocumentController;
 use App\Http\Controllers\Public\GalleryController;
 use App\Http\Controllers\Public\NewsController as PublicNewsController;
+use App\Http\Controllers\Public\PhotoCreditController;
 use App\Http\Controllers\Public\ProfileController;
+use App\Http\Controllers\Public\SearchController;
+use App\Http\Middleware\CountVisitor;
 use Illuminate\Support\Facades\Route;
 
-Route::get('profil', [ProfileController::class, 'index'])->name('profile.index');
-Route::get('profil/sotk', [ProfileController::class, 'organization'])->name('profile.organization');
-Route::get('profil/perangkat-desa', [ProfileController::class, 'officials'])->name('profile.officials');
-Route::get('pengumuman', [AnnouncementController::class, 'index'])->name('announcements.index');
-Route::get('pengumuman/{slug}', [AnnouncementController::class, 'show'])->name('announcements.show');
+Route::middleware(CountVisitor::class)->group(function (): void {
+    Route::get('profil', [ProfileController::class, 'index'])->name('profile.index');
+    Route::get('profil/sotk', [ProfileController::class, 'organization'])->name('profile.organization');
+    Route::get('profil/perangkat-desa', [ProfileController::class, 'officials'])->name('profile.officials');
+    Route::get('pengumuman', [AnnouncementController::class, 'index'])->name('announcements.index');
+    Route::get('pengumuman/{slug}', [AnnouncementController::class, 'show'])->name('announcements.show');
+    Route::get('agenda', [AgendaController::class, 'index'])->name('agendas.index');
+    Route::get('agenda/{slug}', [AgendaController::class, 'show'])->name('agendas.show');
+    Route::get('berkas', [DocumentController::class, 'index'])->name('documents.index');
+    Route::get('galeri', [GalleryController::class, 'index'])->name('gallery.index');
+    Route::get('galeri/{slug}', [GalleryController::class, 'show'])->name('gallery.show');
+    Route::get('/', HomeController::class)->name('home');
+    Route::get('berita', [PublicNewsController::class, 'index'])->name('news.index');
+    Route::get('berita/{slug}', [PublicNewsController::class, 'show'])->name('news.show');
+    Route::get('cari', [SearchController::class, 'index'])->middleware('throttle:60,1')->name('search');
+});
 Route::get('pengumuman/{slug}/lampiran', [AnnouncementController::class, 'download'])->name('announcements.download');
-
-Route::get('agenda', [AgendaController::class, 'index'])->name('agendas.index');
-Route::get('agenda/{slug}', [AgendaController::class, 'show'])->name('agendas.show');
-Route::get('berkas', [DocumentController::class, 'index'])->name('documents.index');
 Route::get('berkas/{document}/download', [DocumentController::class, 'download'])->whereNumber('document')->name('documents.download');
-Route::get('galeri', [GalleryController::class, 'index'])->name('gallery.index');
-Route::get('galeri/{slug}', [GalleryController::class, 'show'])->name('gallery.show');
-
-Route::get('/', HomeController::class)->name('home');
-Route::get('berita', [PublicNewsController::class, 'index'])->name('news.index');
-Route::get('berita/{slug}', [PublicNewsController::class, 'show'])->name('news.show');
+Route::get('cari/saran', [SearchController::class, 'suggest'])->middleware('throttle:90,1')->name('search.suggest');
+Route::get('kredit-foto', PhotoCreditController::class)->name('photo-credits');
 
 Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::middleware('guest')->group(function (): void {

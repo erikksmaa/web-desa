@@ -386,9 +386,9 @@ class NewsCmsTest extends TestCase
         ]);
 
         $this->get(route('news.show', $current->slug))->assertOk()
+            ->assertViewHas('relatedNews', fn ($items) => $items->modelKeys() === [$related->id])
             ->assertSeeText($related->title)
-            ->assertDontSeeText('Berita Terkait Draf')
-            ->assertDontSeeText('Berita Kategori Lain');
+            ->assertDontSeeText('Berita Terkait Draf');
     }
 
     private function newsPayload(NewsCategory $category): array

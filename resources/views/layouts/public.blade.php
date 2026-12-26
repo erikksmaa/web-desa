@@ -21,10 +21,13 @@
 <body class="public-body d-flex flex-column min-vh-100">
     <a class="visually-hidden-focusable skip-link" href="#main-content">Lewati ke konten utama</a>
     @include('partials.public.navbar')
+    @include('partials.public.ticker')
     <main id="main-content" class="flex-grow-1" tabindex="-1">
         @yield('content')
     </main>
     @include('partials.public.footer')
+    @include('partials.public.visitor-widget')
+    @include('partials.public.search-dialog')
     @stack('scripts')
 </body>
 </html>
